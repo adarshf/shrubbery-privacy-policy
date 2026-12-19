@@ -96,7 +96,7 @@
 <body>
 <main>
   <h1>🌷 Petal to the Medal — Privacy Policy</h1>
-  <p class="subtitle">Published by Shrubbery · Effective date: December 5, 2026</p>
+  <p class="subtitle">Published by Shrubbery · Effective date: December 19, 2026</p>
 
   <p>
     Petal to the Medal ("the app") turns your daily steps into a virtual garden.
@@ -111,7 +111,7 @@
     <tr>
       <td>Step count</td>
       <td>Android Health Connect (only if you grant permission)</td>
-      <td>Converted into "pales of water" to keep your virtual plants alive. The app
+      <td>Used to earn water and Petals and track goal streaks. The Play build
         requests <strong>read-only</strong> access to your step count and never writes
         to, modifies, or deletes your Health Connect data.</td>
     </tr>
@@ -131,8 +131,7 @@
       <td>Plant photos</td>
       <td>Your device camera or photo library, only when you add a plant</td>
       <td>Sent to Google's Gemini API to identify the plant species and estimate its
-        care needs. We keep only the resulting text (species name, care values) — the
-        photo itself is not stored on our servers.</td>
+        care needs. The photo is not part of the cloud garden backup. You can choose to keep a small copy locally in Plantpedia.</td>
     </tr>
     <tr>
       <td>Garden &amp; game progress</td>
@@ -153,9 +152,10 @@
   <h2>Health Connect data</h2>
   <p>
     Petal to the Medal reads only your daily <strong>step count</strong> from Health
-    Connect, and only after you grant permission. Step data is used solely to power the
-    in-app water mechanic. It is never used for advertising, never sold, and never
-    shared with third parties except as described in "Cloud backup" below.
+    Connect, and only after you grant permission. To recover missed rewards, the app can read daily totals for up to 29 previous
+    days plus today. They power water, Petals, streaks and badges. The garden does not keep
+    a day-by-day log of raw counts. We do not use step data for advertising or sell it.
+    The optional cloud backup and home screen widget use it as described below.
   </p>
   <p>
     The use of information received from Health Connect adheres to the
@@ -166,14 +166,25 @@
   <h2>Cloud backup includes your step data</h2>
   <p>
     If you sign in, your garden backup (stored at <code>gardens/&lt;your account ID&gt;</code>
-    in our Firestore database) includes your current step count for the day, because
-    it's part of your overall game state. If you don't sign in, nothing leaves your
-    device except the plant-identification photo described above — your steps and
-    garden stay local.
+    in our Firestore database) includes today’s step count, your walking streak and best streak,
+    goal completion date, weekly and lifetime totals, quest and badge progress, garden design and rewards.
+    Plantpedia is stored locally and shared by players on the same installation. Clearing
+    app storage removes it. If you don't sign in, your steps and garden stay local;
+    photo identification and crash reporting still work as described above.
   </p>
+
+  <h2>Optional features</h2>
+  <ul>
+    <li><strong>Plantpedia:</strong> notes and optional thumbnails are local to this app installation, not a specific account. Delete the note or photo in its entry, or clear app storage to remove the journal.</li>
+    <li><strong>Home screen widget:</strong> your launcher can display steps, goal, streak, plant names and water. Others with access to the home screen may see them and water a plant. Remove the widget to stop displaying them.</li>
+    <li><strong>Weather:</strong> searching sends your city query to Open-Meteo. Selecting a city saves its name and approximate city coordinates locally; the app sends those coordinates for weather updates while in use. The app does not use your device’s GPS. In Settings choose Turn off &amp; forget city to stop and clear it.</li>
+    <li><strong>Friends:</strong> opt in by creating a code. Signed-in people with that code can look up a Firebase account ID and send requests. We store the code, account ID, requests and relationships, shared catalog species, reactions, friendship seeds, gift and shared tree activity and timestamps in Firestore. The two participants have access to the pair’s records, including codes and account IDs. Step counts, personal notes, photos and plant nicknames are not sent to friends. External sharing sends the text you choose to another app.</li>
+    <li>Hide a postcard, remove a friendship or use Reset friend data in Friends to revoke your code and remove all shared progress and requests. Records remain until removed or your account is deleted in the app. Previously exported messages or copies are outside our control.</li>
+  </ul>
 
   <h2>Who we share data with</h2>
   <ul>
+    <li><strong><a href="https://open-meteo.com/en/terms">Open-Meteo</a></strong> — optional weather and city searches.</li>
     <li><strong>Google Firebase</strong> (Authentication, Firestore, Crashlytics) —
       our cloud infrastructure provider. Firebase processes this data on our behalf
       under Google's standard data-processing terms.</li>
@@ -188,7 +199,7 @@
   <h2>Data retention</h2>
   <ul>
     <li><strong>Garden backup</strong> — kept while your account exists; deleted
-      immediately when you delete your account in the app.</li>
+      when account deletion completes.</li>
     <li><strong>Crash reports</strong> — retained by Firebase Crashlytics for up to
       90 days.</li>
     <li><strong>Local data</strong> — stays on your device until you clear the app's
@@ -196,8 +207,21 @@
   </ul>
 
   <h2>Data security</h2>
-  <p>All network traffic (Firebase Authentication, Firestore, and the Gemini API) is
+  <p>Network traffic to Firebase, Gemini and Open-Meteo is
     encrypted in transit via TLS.</p>
+
+  <h2 id="delete-account">Delete your Petal to the Medal account and data</h2>
+  <div class="contact">
+    <p><strong>In the app:</strong> Open Settings → Account → Delete account and confirm.</p>
+    <p><strong>Without the app:</strong> Email
+      <a href="mailto:adarshf@google.com?subject=Delete%20my%20Petal%20to%20the%20Medal%20account">adarshf@google.com</a>
+      from the email address you used to sign in, with the subject “Delete my Petal to the Medal account”.
+      We may ask you to verify account ownership. Never send passwords or verification codes.</p>
+    <p>Deletion covers the app’s Firebase account, backed-up garden and activity totals,
+      invitation code, requests, friendships and shared progress. It does not delete your Google account,
+      original Health Connect records or copies you shared externally. Crash reports follow the retention period above.</p>
+    <p>Local progress, notes and thumbnails remain on the device. To remove them, clear the app’s storage in Android Settings → Apps → Petal to the Medal → Storage &amp; cache → Clear storage. This also erases unsynced progress.</p>
+  </div>
 
   <h2>Your controls</h2>
   <ul>
@@ -205,11 +229,7 @@
       Connect settings.</li>
     <li><strong>Cloud backup</strong> — stop it anytime by signing out in the app's
       Settings.</li>
-    <li><strong>Delete your account</strong> — in the app, go to
-      <strong>Settings → Account → Delete account</strong>. This permanently deletes
-      your Firebase Authentication account and your <code>gardens/&lt;uid&gt;</code>
-      backup document. Any local, unsynced game data on the device is unaffected unless
-      you also uninstall the app.</li>
+    <li><a href="#delete-account">Delete your account or request deletion without the app</a>.</li>
   </ul>
 
   <h2>Children's privacy</h2>
